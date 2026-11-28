@@ -1,0 +1,86 @@
+{
+  "test_pr_auc": {
+    "LR tinh chỉnh": {
+      "PR_AUC": 0.6979,
+      "ci95_low": 0.5962,
+      "ci95_high": 0.7939
+    },
+    "MLP ensemble": {
+      "PR_AUC": 0.8026,
+      "ci95_low": 0.7266,
+      "ci95_high": 0.8773
+    }
+  },
+  "test_mlp_minus_lr": {
+    "diff_mean": 0.1047,
+    "ci95_low": 0.0534,
+    "ci95_high": 0.1619
+  },
+  "at_threshold": [
+    {
+      "model": "LR tinh chỉnh",
+      "set": "val",
+      "threshold": 0.0418,
+      "n_fraud": 94,
+      "TP": 82,
+      "FP": 36,
+      "FN": 12,
+      "alerts": 118,
+      "precision": 0.6949,
+      "recall": 0.8723,
+      "total_cost": 2039.88,
+      "no_model_cost": 10066.63,
+      "cost_saved_%": 79.7362
+    },
+    {
+      "model": "LR tinh chỉnh",
+      "set": "test",
+      "threshold": 0.0418,
+      "n_fraud": 95,
+      "TP": 74,
+      "FP": 23,
+      "FN": 21,
+      "alerts": 97,
+      "precision": 0.7629,
+      "recall": 0.7789,
+      "total_cost": 4331.31,
+      "no_model_cost": 14766.31,
+      "cost_saved_%": 70.6676
+    },
+    {
+      "model": "MLP ensemble",
+      "set": "val",
+      "threshold": 0.2809,
+      "n_fraud": 94,
+      "TP": 81,
+      "FP": 16,
+      "FN": 13,
+      "alerts": 97,
+      "precision": 0.8351,
+      "recall": 0.8617,
+      "total_cost": 1976.88,
+      "no_model_cost": 10066.63,
+      "cost_saved_%": 80.362
+    },
+    {
+      "model": "MLP ensemble",
+      "set": "test",
+      "threshold": 0.2809,
+      "n_fraud": 95,
+      "TP": 72,
+      "FP": 12,
+      "FN": 23,
+      "alerts": 84,
+      "precision": 0.8571,
+      "recall": 0.7579,
+      "total_cost": 4056.87,
+      "no_model_cost": 14766.31,
+      "cost_saved_%": 72.5262
+    }
+  ],
+  "out_of_time_day2_pr_auc": {
+    "LR tinh chỉnh": 0.6468,
+    "MLP ensemble": 0.788
+  },
+  "review_cost_usd": 3.0
+}
