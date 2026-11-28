@@ -18,11 +18,38 @@ import joblib
 import numpy as np
 import pandas as pd
 
-from src.mlp import load_mlp_ensemble, predict_proba_ensemble
 from src.preprocessing import AMOUNT_COL, PCA_COLS, TIME_COL
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 REQUIRED_COLUMNS = [TIME_COL, *PCA_COLS, AMOUNT_COL]
+
+
+class NumpyMLPEnsemble:
+    """Forward pass của MLP ensemble bằng NumPy (không cần PyTorch khi chạy app).
+
+    Mỗi model: x → [Linear → ReLU] × (L−1) → Linear → sigmoid. Dropout không hoạt động khi dự đoán nên bỏ qua.
+    Trọng số được xuất từ file .pt bằng `python -m src.export_numpy`.
+    """
+
+    def __init__(self, npz_path: Path):
+        data = np.load(npz_path)
+        self.models = []
+        for m in range(int(data["n_models"])):
+            n_layers = int(data[f"m{m}_n_layers"])
+            self.models.append([(data[f"m{m}_W{i}"], data[f"m{m}_b{i}"]) for i in range(n_layers)])
+
+    @staticmethod
+    def _forward(layers, X: np.ndarray) -> np.ndarray:
+        h = X
+        for i, (W, b) in enumerate(layers):
+            h = h @ W + b
+            if i < len(layers) - 1:
+                h = np.maximum(h, 0.0)                     # ReLU
+        logit = h[:, 0]
+        return 1.0 / (1.0 + np.exp(-np.clip(logit, -60, 60)))   # sigmoid ổn định số học
+
+    def predict_proba(self, X: np.ndarray) -> np.ndarray:
+        return np.mean([self._forward(layers, X) for layers in self.models], axis=0)
 
 
 class FraudDetector:
@@ -33,7 +60,7 @@ class FraudDetector:
     def load(cls, model_dir: Path | str = PROJECT_ROOT / "models") -> "FraudDetector":
         model_dir = Path(model_dir)
         meta = json.loads((model_dir / "mlp_meta.json").read_text())
-        return cls(models=load_mlp_ensemble(model_dir / "mlp_ensemble.pt"),
+        return cls(models=NumpyMLPEnsemble(model_dir / "mlp_ensemble_numpy.npz"),
                    preprocessor=joblib.load(model_dir / "mlp_preprocessor.joblib"),
                    threshold=float(meta["threshold"]), meta=meta)
 
@@ -50,7 +77,7 @@ class FraudDetector:
 
     def predict_proba(self, df: pd.DataFrame) -> np.ndarray:
         X = self._validate(df)
-        return predict_proba_ensemble(self.models, self.preprocessor.transform(X).to_numpy(dtype=np.float32))
+        return self.models.predict_proba(self.preprocessor.transform(X).to_numpy(dtype=np.float32))
 
     def predict(self, df: pd.DataFrame, threshold: float | None = None) -> pd.DataFrame:
         thr = self.threshold if threshold is None else threshold

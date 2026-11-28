@@ -1,5 +1,5 @@
-# Thêm cho notebook / phân tích
 -r requirements.txt
+torch>=2.1
 matplotlib>=3.7
 seaborn>=0.13
 jupyter

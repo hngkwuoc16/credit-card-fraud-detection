@@ -4,7 +4,7 @@ Chạy:  python -m src.train            (≈ 4–5 phút trên CPU)
        python -m src.train --seeds 0 1 2 --review-cost 5
 
 Đầu vào : data/processed/train.csv, val.csv  (tạo bằng python -m src.data)
-Đầu ra  : models/mlp_ensemble.pt, models/mlp_preprocessor.joblib, models/mlp_meta.json
+Đầu ra  : models/mlp_ensemble.pt (+ mlp_ensemble_numpy.npz cho app), mlp_preprocessor.joblib, mlp_meta.json
 
 Lưu ý: PyTorch không tái lập tuyệt đối giữa các máy/phiên bản ⇒ chạy lại sẽ ra trọng số hơi khác
 so với model đã báo cáo trong README (kết quả trong README đến từ notebook 07–08).
@@ -67,6 +67,8 @@ def main(data_dir: Path, model_dir: Path, seeds: list[int], review_cost: float, 
                 "feature_names": list(prep.get_feature_names_out())},
                model_dir / "mlp_ensemble.pt")
     joblib.dump(prep, model_dir / "mlp_preprocessor.joblib")
+    from src.export_numpy import export
+    export(model_dir / "mlp_ensemble.pt", model_dir / "mlp_ensemble_numpy.npz")   # bản cho app (không cần torch)
     meta = {
         "model": f"MLP ensemble ({len(seeds)} seed, trung bình xác suất)",
         "architecture": f"{A_fit.shape[1]} → {' → '.join(map(str, base_cfg.hidden))} → 1, ReLU, dropout {base_cfg.dropout}",

@@ -123,9 +123,10 @@ What each subset is used for:
 │   ├── mlp.py                      # PyTorch model, training loop with early stopping, ensemble loading
 │   ├── evaluation.py               # metrics, bootstrap CIs, business cost
 │   ├── train.py                    # python -m src.train  → models/
-│   └── predict.py                  # FraudDetector class + CLI scoring
-├── requirements.txt                # runtime (app / predict) — scikit-learn pinned to the version that saved the models
-└── requirements-dev.txt            # + notebooks
+│   ├── export_numpy.py             # convert the PyTorch ensemble to NumPy weights for lightweight serving
+│   └── predict.py                  # FraudDetector class + CLI scoring (NumPy inference — no PyTorch needed)
+├── requirements.txt                # runtime (app / predict, no PyTorch) — scikit-learn pinned to the version that saved the models
+└── requirements-dev.txt            # + PyTorch and notebook tools
 ```
 
 ## How to run
