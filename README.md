@@ -4,7 +4,11 @@ Detecting fraudulent card transactions when only **0.17%** of transactions are f
 The project goes from raw CSV to a cost-aware decision threshold and a Streamlit demo, with every
 modelling choice backed by an experiment and every reported number backed by a confidence interval.
 
+**Live demo:** <STREAMLIT_APP_URL>
+
+<!-- Sau khi deploy: chụp màn hình app, lưu thành reports/figures/app_demo.png rồi bỏ comment dòng dưới
 ![App demo](reports/figures/app_demo.png)
+-->
 
 ## Results at a glance
 
@@ -120,13 +124,14 @@ What each subset is used for:
 │   ├── evaluation.py               # metrics, bootstrap CIs, business cost
 │   ├── train.py                    # python -m src.train  → models/
 │   └── predict.py                  # FraudDetector class + CLI scoring
-└── requirements.txt
+├── requirements.txt                # runtime (app / predict) — scikit-learn pinned to the version that saved the models
+└── requirements-dev.txt            # + notebooks
 ```
 
 ## How to run
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements-dev.txt     # requirements.txt alone is enough for the app
 
 # 1. Download creditcard.csv from Kaggle into data/raw/, then create the splits
 python -m src.data
@@ -140,6 +145,9 @@ python -m src.predict app/sample_transactions.csv --out scored.csv
 # 4. Launch the demo
 streamlit run app/app.py
 ```
+
+**On Google Colab:** clone the repo, put `creditcard.csv` in `data/raw/`, `%cd` into the repo root and run the
+same commands with a leading `!` (e.g. `!python -m src.data`), or open the notebooks in order.
 
 The notebooks reproduce every experiment in order. Note: PyTorch training is not bit-for-bit reproducible across
 machines, so a retrained MLP will differ slightly from the numbers above; the reported results come from the saved

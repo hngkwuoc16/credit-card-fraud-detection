@@ -1,0 +1,5 @@
+# Thêm cho notebook / phân tích
+-r requirements.txt
+matplotlib>=3.7
+seaborn>=0.13
+jupyter
