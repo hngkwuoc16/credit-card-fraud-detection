@@ -4,7 +4,7 @@ Detecting fraudulent card transactions when only **0.17%** of transactions are f
 The project goes from raw CSV to a cost-aware decision threshold and a Streamlit demo, with every
 modelling choice backed by an experiment and every reported number backed by a confidence interval.
 
-**Live demo:** <STREAMLIT_APP_URL>
+**Live demo:** <https://hngkwuoc16-fraud-detection.streamlit.app/>
 
 <!-- Sau khi deploy: chụp màn hình app, lưu thành reports/figures/app_demo.png rồi bỏ comment dòng dưới
 ![App demo](reports/figures/app_demo.png)
