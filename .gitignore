@@ -1,6 +1,16 @@
-data/raw/*
-data/processed/*
-models/*
-.venv/
+# Dữ liệu (tải từ Kaggle, ~150 MB) — không commit
+data/
+
+# Python / Jupyter
 __pycache__/
-*.ipynb_checkpoints
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
+
+# Ghi chú: models/ và app/sample_transactions.csv ĐƯỢC commit (nhỏ, cần cho app demo)

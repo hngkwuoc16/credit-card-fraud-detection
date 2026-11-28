@@ -1,0 +1,24 @@
+{
+  "model": "LogisticRegression (liblinear)",
+  "penalty": "l2",
+  "C": 0.1,
+  "class_weight": "none",
+  "selection": "GridSearchCV 5-fold StratifiedKFold trên train, scoring=average_precision, mean CV cao nhất",
+  "cv_pr_auc": 0.74,
+  "threshold": 0.041836359353200195,
+  "threshold_selection": "tối thiểu chi phí trên val; REVIEW_COST=3.0 USD/alert, FN mất đúng Amount",
+  "val_metrics_at_threshold": {
+    "PR_AUC": 0.8008,
+    "ROC_AUC": 0.9762,
+    "threshold": 0.0418,
+    "precision": 0.6949,
+    "recall": 0.8723,
+    "F2": 0.83,
+    "TP": 82,
+    "FP": 36,
+    "FN": 12,
+    "TN": 56615,
+    "alerts": 118
+  },
+  "sklearn_version": "1.6.1"
+}

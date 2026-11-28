@@ -1,0 +1,24 @@
+{
+  "model": "MLP ensemble (5 seed, trung bình xác suất)",
+  "architecture": "31 → 64 → 32 → 1, ReLU, dropout 0.2",
+  "training": "Adam, BCEWithLogitsLoss, early stopping theo PR-AUC trên 15% train tách riêng",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "val_pr_auc_ensemble": 0.8666,
+  "val_pr_auc_per_seed": [
+    0.8636,
+    0.7823,
+    0.8475,
+    0.8756,
+    0.8669
+  ],
+  "threshold": 0.28094515949814064,
+  "threshold_selection": "tối thiểu chi phí trên val; REVIEW_COST=3.0 USD/alert, FN mất đúng Amount",
+  "torch_version": "2.14.1+cpu",
+  "sklearn_version": "1.6.1"
+}
