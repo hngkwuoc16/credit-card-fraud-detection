@@ -6,9 +6,7 @@ modelling choice backed by an experiment and every reported number backed by a c
 
 **Live demo:** <https://hngkwuoc16-fraud-detection.streamlit.app/>
 
-<!-- Sau khi deploy: chụp màn hình app, lưu thành reports/figures/app_demo.png rồi bỏ comment dòng dưới
 ![App demo](reports/figures/app_demo.png)
--->
 
 ## Results at a glance
 
